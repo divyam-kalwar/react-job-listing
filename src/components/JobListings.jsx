@@ -11,7 +11,7 @@ const JobListings = ({isHome = false}) => {
 
     useEffect(() => {
         const fetchJobs = async () =>{
-            const apiURL = isHome ? '/api/jobs?_limit=3' : 'api/jobs';
+            const apiURL = isHome ? '/api/jobs?_limit=3' : '/api/jobs';
             
             try{
                 const res = await fetch(apiURL);
