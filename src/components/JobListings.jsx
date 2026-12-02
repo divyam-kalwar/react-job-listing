@@ -10,21 +10,26 @@ const JobListings = ({isHome = false}) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const fetchJobs = async () =>{
-            const apiURL = isHome ? '/api/jobs?_limit=3' : '/api/jobs';
-            
-            try{
-                const res = await fetch(apiURL);
-                const data = await res.json();
-                setJobs(data);
-            } catch (e) {
-                console.log('Error fetching data: ',e);
-            } finally {
-                setLoading(false);
-            }
-        }
+        const fetchJobs = async () => {
+          const apiUrl = "/api/jobs";
+    
+          setLoading(true);
+    
+          try {
+            const res = await fetch(apiUrl);
+            const data = await res.json();
+    
+            setJobs(isHome ? data.slice(0, 3) : data);
+          } catch (error) {
+            console.log("Error Fetching data", error);
+          } finally {
+            setLoading(false);
+          }
+        };
+    
         fetchJobs();
-    }, [])
+      }, [isHome]);
+    
     return (
     <div>
         {/* <!-- Browse Jobs --> */}
@@ -41,7 +46,7 @@ const JobListings = ({isHome = false}) => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {jobs.map((job) => {
                 return(
-                    <JobListing job={job} />
+                    <JobListing key={job.id} job={job} />
                     )})}
                 </div>
             )}

@@ -26,7 +26,7 @@ function App() {
     return;
   }
   
-  const updateJob = async () => {
+  const updateJob = async (job) => {
     const res = await fetch(`/api/jobs/${job.id}`,{
       method: 'FETCH',
       headers: {
