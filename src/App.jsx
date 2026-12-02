@@ -1,14 +1,19 @@
-import { useState } from 'react'
+import {Route, createBrowserRouter, createRoutesFromElements, RouterProvider} from 'react-router-dom'
+import HomePage from './pages/HomePage';
+import MainLayout from './layouts/MainLayout';
+import JobsPage from './pages/JobsPage';
+import NotFoundPage from './pages/NotFoundPage';
 
-function App() {
-  
-  
-
-  return (
-    <>
-      <div><h1 className='text-4xl'>Hello.</h1></div>
-    </>
+const router = createBrowserRouter(createRoutesFromElements(
+    <Route path='/' element={<MainLayout />}>
+      <Route index element={<HomePage />}/>)
+      <Route path='/jobs' element={<JobsPage />} />
+      <Route path='*' element={<NotFoundPage />} />
+    </Route>
   )
+);
+function App() {
+  return <RouterProvider router={router} />;
 }
 
 export default App
