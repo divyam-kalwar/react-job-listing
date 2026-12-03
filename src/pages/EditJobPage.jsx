@@ -17,7 +17,7 @@ const EditJobPage = ({updateJobSubmit}) => {
     const navigate = useNavigate();
     const {id} = useParams();
 
-    const submitForm = (e) => {
+    const submitForm = async (e) => {
         e.preventDefault();
         
         const updatedJob = {
@@ -34,9 +34,15 @@ const EditJobPage = ({updateJobSubmit}) => {
                 contactPhone
             }
         }
-        updateJobSubmit(updatedJob);
-        toast.success('Job updated successfully!');
-        return navigate(`/jobs/${id}`);
+        try {
+          await updateJobSubmit(updatedJob);
+      
+          toast.success('Job updated successfully!');
+          navigate(`/jobs/${id}`);
+        } catch (error) {
+          console.error('Error updating job:', error);
+          toast.error('Failed to update job!');
+        }
     }
 
   return (

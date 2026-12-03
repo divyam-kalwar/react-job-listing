@@ -27,15 +27,20 @@ function App() {
   }
   
   const updateJob = async (job) => {
-    const res = await fetch(`/api/jobs/${job.id}`,{
-      method: 'FETCH',
+    const res = await fetch(`/api/jobs/${job.id}`, {
+      method: 'PUT',
       headers: {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(job)
     });
-    return;
-  }
+  
+    if (!res.ok) {
+      throw new Error('Failed to update job');
+    }
+  
+    return await res.json();
+  };
 
   const router = createBrowserRouter(createRoutesFromElements(
       <Route path='/' element={<MainLayout />}>
